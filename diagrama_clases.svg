@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Diagrama de clases de Clínica Veterinaria San Roque</title>
+  <desc id="descripcion">Diagrama UML simplificado de los paquetes modelo, negocio e interfaz, con sus clases y relaciones.</desc>
+  <defs>
+    <marker id="flecha" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L9,5 L1,9 z" fill="#43545b"/>
+    </marker>
+    <marker id="triangulo" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M1,1 L10,6 L1,11 z" fill="#ffffff" stroke="#43545b" stroke-width="1.4"/>
+    </marker>
+    <style>
+      .page { fill: #f5f7f9; }
+      .title { font: 700 30px Arial, sans-serif; fill: #24343a; }
+      .subtitle { font: 15px Arial, sans-serif; fill: #64757b; }
+      .package { fill: #ffffff; stroke: #cbd6da; stroke-width: 2; }
+      .package-tab { fill: #e8f1ef; stroke: #cbd6da; stroke-width: 2; }
+      .package-name { font: 700 19px Arial, sans-serif; fill: #245c50; }
+      .classbox { fill: #ffffff; stroke: #77918d; stroke-width: 1.8; }
+      .classhead { fill: #eaf3f1; }
+      .classname { font: 700 18px Arial, sans-serif; fill: #263a3f; }
+      .stereotype { font: italic 13px Arial, sans-serif; fill: #4a746b; }
+      .body { font: 14px Arial, sans-serif; fill: #35474d; }
+      .small { font: 13px Arial, sans-serif; fill: #516268; }
+      .relation { fill: none; stroke: #43545b; stroke-width: 2; }
+      .dependency { fill: none; stroke: #43545b; stroke-width: 2; stroke-dasharray: 8 6; }
+      .reltext { font: 13px Arial, sans-serif; fill: #42545a; }
+      .note { fill: #fff9e8; stroke: #e3c978; stroke-width: 1.5; }
+      .notetext { font: 13px Arial, sans-serif; fill: #665a35; }
+    </style>
+  </defs>
+
+  <rect class="page" width="1600" height="1120"/>
+  <text class="title" x="48" y="52">Clínica Veterinaria San Roque</text>
+  <text class="subtitle" x="48" y="80">Diagrama de clases · paquetes y relaciones principales</text>
+
+  <!-- Package areas -->
+  <rect class="package" x="35" y="125" width="665" height="935" rx="8"/>
+  <path class="package-tab" d="M35 165 V145 Q35 125 55 125 H205 V165 Z"/>
+  <text class="package-name" x="58" y="153">modelo</text>
+
+  <rect class="package" x="735" y="125" width="405" height="935" rx="8"/>
+  <path class="package-tab" d="M735 165 V145 Q735 125 755 125 H925 V165 Z"/>
+  <text class="package-name" x="758" y="153">negocio</text>
+
+  <rect class="package" x="1175" y="125" width="390" height="935" rx="8"/>
+  <path class="package-tab" d="M1175 165 V145 Q1175 125 1195 125 H1345 V165 Z"/>
+  <text class="package-name" x="1198" y="153">interfaz</text>
+
+  <!-- Model classes -->
+  <g>
+    <rect class="classbox" x="190" y="205" width="360" height="220" rx="5"/>
+    <path class="classhead" d="M195 205 H545 Q550 205 550 210 V260 H190 V210 Q190 205 195 205 Z"/>
+    <text class="stereotype" x="370" y="228" text-anchor="middle">&lt;&lt;abstract&gt;&gt;</text>
+    <text class="classname" x="370" y="250" text-anchor="middle">Paciente</text>
+    <line x1="190" y1="260" x2="550" y2="260" stroke="#77918d"/>
+    <text class="body" x="210" y="285">- numeroFicha: int</text>
+    <text class="body" x="210" y="306">- nombre: String</text>
+    <text class="body" x="210" y="327">- edad: int · peso: double</text>
+    <text class="body" x="210" y="348">- nombreDueno: String</text>
+    <text class="body" x="210" y="369">- telefono: String</text>
+    <line x1="190" y1="382" x2="550" y2="382" stroke="#77918d"/>
+    <text class="body" x="210" y="405">+ getEspecie() · + calcularValorConsulta()</text>
+  </g>
+
+  <g>
+    <rect class="classbox" x="55" y="515" width="185" height="160" rx="5"/>
+    <path class="classhead" d="M60 515 H235 Q240 515 240 520 V560 H55 V520 Q55 515 60 515 Z"/>
+    <text class="classname" x="147" y="546" text-anchor="middle">Perro</text>
+    <line x1="55" y1="560" x2="240" y2="560" stroke="#77918d"/>
+    <text class="body" x="70" y="588">+ getEspecie()</text>
+    <text class="body" x="70" y="611">+ calcularValorConsulta()</text>
+    <text class="small" x="70" y="647">Tarifa y recargo por peso</text>
+  </g>
+  <g>
+    <rect class="classbox" x="255" y="515" width="185" height="160" rx="5"/>
+    <path class="classhead" d="M260 515 H435 Q440 515 440 520 V560 H255 V520 Q255 515 260 515 Z"/>
+    <text class="classname" x="347" y="546" text-anchor="middle">Gato</text>
+    <line x1="255" y1="560" x2="440" y2="560" stroke="#77918d"/>
+    <text class="body" x="270" y="588">+ getEspecie()</text>
+    <text class="body" x="270" y="611">+ calcularValorConsulta()</text>
+    <text class="small" x="270" y="647">Tarifa de gato</text>
+  </g>
+  <g>
+    <rect class="classbox" x="455" y="515" width="185" height="160" rx="5"/>
+    <path class="classhead" d="M460 515 H635 Q640 515 640 520 V560 H455 V520 Q455 515 460 515 Z"/>
+    <text class="classname" x="547" y="546" text-anchor="middle">Conejo</text>
+    <line x1="455" y1="560" x2="640" y2="560" stroke="#77918d"/>
+    <text class="body" x="470" y="588">+ getEspecie()</text>
+    <text class="body" x="470" y="611">+ calcularValorConsulta()</text>
+    <text class="small" x="470" y="647">Tarifa de conejo</text>
+  </g>
+
+  <g>
+    <rect class="classbox" x="190" y="805" width="360" height="195" rx="5"/>
+    <path class="classhead" d="M195 805 H545 Q550 805 550 810 V850 H190 V810 Q190 805 195 805 Z"/>
+    <text class="classname" x="370" y="835" text-anchor="middle">Atencion</text>
+    <line x1="190" y1="850" x2="550" y2="850" stroke="#77918d"/>
+    <text class="body" x="210" y="878">- paciente: Paciente</text>
+    <text class="body" x="210" y="899">- turno: String · cantidadVacunas: int</text>
+    <text class="body" x="210" y="920">- valores de consulta, descuento y vacunas</text>
+    <line x1="190" y1="935" x2="550" y2="935" stroke="#77918d"/>
+    <text class="body" x="210" y="962">+ getTotal() · + getTurno()</text>
+    <text class="body" x="210" y="983">+ getCantidadVacunas()</text>
+  </g>
+
+  <!-- Business class -->
+  <g>
+    <rect class="classbox" x="775" y="405" width="325" height="365" rx="5"/>
+    <path class="classhead" d="M780 405 H1095 Q1100 405 1100 410 V450 H775 V410 Q775 405 780 405 Z"/>
+    <text class="classname" x="937" y="435" text-anchor="middle">Clinica</text>
+    <line x1="775" y1="450" x2="1100" y2="450" stroke="#77918d"/>
+    <text class="body" x="795" y="480">- pacientes: ArrayList&lt;Paciente&gt;</text>
+    <text class="body" x="795" y="503">- atenciones: ArrayList&lt;Atencion&gt;</text>
+    <text class="body" x="795" y="526">- turnos: String[]</text>
+    <text class="body" x="795" y="549">- pacientesPorTurno: Paciente[]</text>
+    <text class="body" x="795" y="572">- siguienteNumeroFicha: int</text>
+    <line x1="775" y1="588" x2="1100" y2="588" stroke="#77918d"/>
+    <text class="body" x="795" y="618">+ registrarPaciente(Paciente)</text>
+    <text class="body" x="795" y="641">+ buscarPaciente(int / String)</text>
+    <text class="body" x="795" y="664">+ atenderPaciente(...): Atencion</text>
+    <text class="body" x="795" y="687">+ contar turnos, vacunas y especies</text>
+    <text class="body" x="795" y="710">+ calcular total recaudado</text>
+  </g>
+
+  <!-- Interface classes -->
+  <g>
+    <rect class="classbox" x="1210" y="230" width="320" height="140" rx="5"/>
+    <path class="classhead" d="M1215 230 H1525 Q1530 230 1530 235 V275 H1210 V235 Q1210 230 1215 230 Z"/>
+    <text class="classname" x="1370" y="260" text-anchor="middle">Main</text>
+    <line x1="1210" y1="275" x2="1530" y2="275" stroke="#77918d"/>
+    <text class="body" x="1230" y="306">+ main(String[] args)</text>
+    <text class="small" x="1230" y="338">Inicia la ventana gráfica</text>
+  </g>
+
+  <g>
+    <rect class="classbox" x="1200" y="535" width="340" height="345" rx="5"/>
+    <path class="classhead" d="M1205 535 H1535 Q1540 535 1540 540 V580 H1200 V540 Q1200 535 1205 535 Z"/>
+    <text class="classname" x="1370" y="565" text-anchor="middle">VentanaPrincipal</text>
+    <line x1="1200" y1="580" x2="1540" y2="580" stroke="#77918d"/>
+    <text class="body" x="1220" y="610">- clinica: Clinica</text>
+    <text class="body" x="1220" y="633">- paneles, tablas y controles Swing</text>
+    <line x1="1200" y1="650" x2="1540" y2="650" stroke="#77918d"/>
+    <text class="body" x="1220" y="680">+ mostrar pacientes y agenda</text>
+    <text class="body" x="1220" y="703">+ registrar paciente</text>
+    <text class="body" x="1220" y="726">+ registrar atención y cobro</text>
+    <text class="body" x="1220" y="749">+ mostrar resumen del día</text>
+    <line x1="1200" y1="765" x2="1540" y2="765" stroke="#77918d"/>
+    <text class="small" x="1220" y="793">Usa Paciente, Perro, Gato, Conejo</text>
+    <text class="small" x="1220" y="816">y Atencion para presentar los datos.</text>
+    <text class="small" x="1220" y="850">Interfaz gráfica Swing</text>
+  </g>
+
+  <!-- Inheritance: species extend Paciente -->
+  <path class="relation" d="M147 515 V475 M347 515 V475 M547 515 V475 M147 475 H547"/>
+  <path class="relation" marker-end="url(#triangulo)" d="M347 475 V430"/>
+  <rect x="365" y="460" width="72" height="22" rx="4" fill="#ffffff"/>
+  <text class="reltext" x="372" y="476">herencia</text>
+
+  <!-- Atencion has one Paciente -->
+  <path class="relation" marker-end="url(#flecha)" d="M190 900 H72 V445 H165 V315 H190"/>
+  <rect x="68" y="690" width="93" height="58" rx="4" fill="#ffffff"/>
+  <text class="reltext" x="76" y="707">Atencion</text>
+  <text class="reltext" x="76" y="725">tiene un</text>
+  <text class="reltext" x="76" y="743">Paciente</text>
+
+  <!-- Clinica maintains patient and attention collections -->
+  <path class="relation" marker-end="url(#flecha)" d="M775 505 H718 V315 H550"/>
+  <rect x="565" y="280" width="198" height="22" rx="4" fill="#ffffff"/>
+  <text class="reltext" x="572" y="296">ArrayList&lt;Paciente&gt; y Paciente[]</text>
+  <path class="relation" marker-end="url(#flecha)" d="M775 690 H718 V905 H550"/>
+  <rect x="568" y="875" width="135" height="22" rx="4" fill="#ffffff"/>
+  <text class="reltext" x="575" y="891">ArrayList&lt;Atencion&gt;</text>
+
+  <!-- Main opens the main window -->
+  <path class="relation" marker-end="url(#flecha)" d="M1370 370 V535"/>
+  <text class="reltext" x="1385" y="465">inicia</text>
+
+  <!-- UI calls business logic -->
+  <path class="dependency" marker-end="url(#flecha)" d="M1200 715 H1140 V715 H1100"/>
+  <rect x="1135" y="684" width="43" height="22" rx="4" fill="#f5f7f9"/>
+  <text class="reltext" x="1115" y="700">usa</text>
+
+  <!-- Relationship legend -->
+  <rect class="note" x="765" y="875" width="365" height="125" rx="6"/>
+  <text class="notetext" x="785" y="902">Relaciones</text>
+  <path class="relation" marker-end="url(#triangulo)" d="M790 927 H865"/>
+  <text class="notetext" x="880" y="932">Herencia</text>
+  <path class="relation" marker-end="url(#flecha)" d="M790 954 H865"/>
+  <text class="notetext" x="880" y="959">Asociación / colección</text>
+  <path class="dependency" marker-end="url(#flecha)" d="M790 981 H865"/>
+  <text class="notetext" x="880" y="986">Dependencia (usa)</text>
+</svg>
